@@ -25,7 +25,7 @@ constexpr Point w0 = {0,0,0}; // [1/T] initial angular velocity
 constexpr Point g = {0,0,-9.81}; // [L/T^2] external acceleration (gravity etc.)
 
 const real dt = Rmin * std::sqrt(rho * (1 - nu*nu) / E); // [T] time step
-constexpr real rate = 1e6; // [1/T] particle spawn rate
+constexpr real lambda = 1e6; // [1/T] particle spawn rate
 constexpr std::size_t Nmax = 1000; // [-] maximum number of particles at any time
 constexpr std::size_t Nframes = 100; // [-] number of output frames
 constexpr std::size_t Nsteps = 500; // [-] number of time steps between frames
@@ -161,7 +161,7 @@ void Ensemble::step()
   }
 
   // include source box if it is still used
-  if (rate > 0 && p.size() < Nmax) // are new particles still being spawned?
+  if (lambda > 0 && p.size() < Nmax) // are new particles still being spawned?
     box.include(source.min, source.max);
   else if (p.empty())
     box.include({0,0,0}, {0,0,0}); // allows simulation to run without particles
@@ -179,7 +179,7 @@ void Ensemble::step()
   }
 
   // particle source
-  for (real i = 0; i < rate * dt && p.size() < Nmax; ++i)
+  for (real i = 0; i < lambda * dt && p.size() < Nmax; ++i)
   {
     const real Rnew = Rmin + rn * (Rmax - Rmin); // random radius
     const auto U = [&](const real lo, const real hi) { return lo + uni_dist(rng) * (hi - lo); }; // uniform in [lo,hi)

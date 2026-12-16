@@ -78,7 +78,7 @@ This makes the quaternion ``q`` available as ``Orientation Vectors`` in ParaView
 ### Code improvements
 - New functions such as ``friction()``, ``Box::contains()``, ``Quaternion::left_mult_exp()``, ``Ensemble::first()``, ``Ensemble::for_nearby()``, and various lambdas to reduce code redundancy
 - Shorter implementation of ``rectangle_point()`` using ``edge_point()``
-- Replaced the parameter for the number of particle spawn attempts per timestep (``Nspawn``) by a more natural, step size-independent particle spawn rate (``rate``), such that ``Nspawn = rate * dt``
+- Replaced the parameter for the number of particle spawn attempts per timestep ($N_\text{spawn}$) by a more natural, step size-independent particle spawn rate $\lambda$, such that $N_\text{spawn}=\lceil\lambda\,\Delta t\rceil$
 - Create the output directory only once in ``main()`` to avoid spawning a shell for every output frame
 - Shorter signature of the ``collision()`` routine via pseudo-particles for mesh elements (which also makes the code easier to extend to moving meshes)
 - Extended const correctness
